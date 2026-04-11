@@ -116,11 +116,90 @@ for(let row = 0; row < 10; row++ ){
         }
         
         world.appendChild(tile);
-
+    }
+}
         //Breaking system
 
 
-   tile.addEventListener("click", function() {
+
+const invTree=document.getElementById("inv-tree");
+invTree.addEventListener("click", function () {
+    selectedBlock = "tree";
+    selectedTool = null;
+});
+
+const invLeaves=document.getElementById("inv-leaves");
+invLeaves.addEventListener("click", function () {
+    selectedBlock = "leaves";
+    selectedTool = null;
+});
+
+const invGrass=document.getElementById("inv-grass");
+invGrass.addEventListener("click", function () {
+    selectedBlock = "grass";
+    selectedTool = null;
+});
+
+const invDirt=document.getElementById("inv-dirt");
+invDirt.addEventListener("click", function () {
+    selectedBlock = "dirt";
+    selectedTool = null;
+});
+
+const invStone=document.getElementById("inv-stone");
+invStone.addEventListener("click", function () {
+    selectedBlock = "stone";
+    selectedTool = null;
+});
+
+const invCobblestone=document.getElementById("inv-cobblestone");
+invCobblestone.addEventListener("click", function () {
+    selectedBlock = "cobblestone";
+    selectedTool = null;
+});
+
+const invDiamond=document.getElementById("inv-diamond");
+invDiamond.addEventListener("click", function () {
+    selectedBlock = "diamond";
+    selectedTool = null;
+});
+
+const invGold=document.getElementById("inv-gold");
+invGold.addEventListener("click", function () {
+    selectedBlock = "gold";
+    selectedTool = null;
+});
+
+const invRedstone=document.getElementById("inv-redstone");
+invRedstone.addEventListener("click", function () {
+    selectedBlock = "redstone";
+    selectedTool = null;
+});
+
+const invEmerald=document.getElementById("inv-emerald");
+invEmerald.addEventListener("click", function () {
+    selectedBlock = "emerald";
+    selectedTool = null;
+}); 
+
+
+
+
+world.addEventListener("click", function(e){
+
+
+    if (selectedTool) {
+        removeTile(e.target);
+        return;
+    }
+
+     if (selectedBlock) {
+        placeTile(selectedBlock, e.target);
+    }
+
+  });
+function removeTile(tile){
+
 
     if (tile.classList.contains("leaves")&& selectedTool ==="sword") {
 
@@ -202,88 +281,8 @@ for(let row = 0; row < 10; row++ ){
         tile.classList.remove("emerald");
 
     }
-
-
-      });
-    }
 }
 
-
-const invTree=document.getElementById("inv-tree");
-invTree.addEventListener("click", function () {
-    selectedBlock = "tree";
-    selectedTool = null;
-});
-
-const invLeaves=document.getElementById("inv-leaves");
-invLeaves.addEventListener("click", function () {
-    selectedBlock = "leaves";
-    selectedTool = null;
-});
-
-const invGrass=document.getElementById("inv-grass");
-invGrass.addEventListener("click", function () {
-    selectedBlock = "grass";
-    selectedTool = null;
-});
-
-const invDirt=document.getElementById("inv-dirt");
-invDirt.addEventListener("click", function () {
-    selectedBlock = "dirt";
-    selectedTool = null;
-});
-
-const invStone=document.getElementById("inv-stone");
-invStone.addEventListener("click", function () {
-    selectedBlock = "stone";
-    selectedTool = null;
-});
-
-const invCobblestone=document.getElementById("inv-cobblestone");
-invCobblestone.addEventListener("click", function () {
-    selectedBlock = "cobblestone";
-    selectedTool = null;
-});
-
-const invDiamond=document.getElementById("inv-diamond");
-invDiamond.addEventListener("click", function () {
-    selectedBlock = "diamond";
-    selectedTool = null;
-});
-
-const invGold=document.getElementById("inv-gold");
-invGold.addEventListener("click", function () {
-    selectedBlock = "gold";
-    selectedTool = null;
-});
-
-const invRedstone=document.getElementById("inv-redstone");
-invRedstone.addEventListener("click", function () {
-    selectedBlock = "redstone";
-    selectedTool = null;
-});
-
-const invEmerald=document.getElementById("inv-emerald");
-invEmerald.addEventListener("click", function () {
-    selectedBlock = "emerald";
-    selectedTool = null;
-}); 
-
-
-
-
-world.addEventListener("click", function(e){
-
-
-    if (selectedTool) {
-        removeTile(e.target);
-        return;
-    }
-
-     if (selectedBlock) {
-        placeTile(selectedBlock, e.target);
-    }
-  });
 
 function placeTile(type, tile){
     if(!type)return;
@@ -294,7 +293,7 @@ function placeTile(type, tile){
 
        inventory[type]--;
        
-        document.querySelector(`#inv-%{type} span`).
+        document.querySelector(`#inv-${type} span`).
         textContent=inventory[type];
     }
 }
